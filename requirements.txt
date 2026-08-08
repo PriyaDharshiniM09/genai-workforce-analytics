@@ -1,0 +1,48 @@
+# =============================================================================
+# GenAI Workforce Transformation Analytics — Project Dependencies
+# MCA Final Year · Data Analytics
+# Python 3.10+
+# =============================================================================
+
+# Core data stack
+pandas==2.2.2
+numpy==1.26.4
+scipy==1.13.1
+pyarrow==16.1.0          # parquet support for processed/
+
+# Database & I/O
+SQLAlchemy==2.0.30
+psycopg2-binary==2.9.9   # PostgreSQL driver
+openpyxl==3.1.2          # Excel I/O
+PyYAML==6.0.1
+python-dotenv==1.0.1
+requests==2.32.3
+
+# Visualization (EDA + viva demos)
+matplotlib==3.9.0
+seaborn==0.13.2
+plotly==5.22.0
+
+# Machine learning
+scikit-learn==1.5.0
+xgboost==2.0.3
+lightgbm==4.3.0
+imbalanced-learn==0.12.3   # SMOTE for layoff classifier
+joblib==1.4.2              # model serialization
+
+# Time-series forecasting
+prophet==1.1.5
+
+# NLP
+spacy==3.7.4
+# Run after install: python -m spacy download en_core_web_sm
+nltk==3.8.1
+textblob==0.18.0.post0     # sentiment baseline
+
+# Notebook
+jupyterlab==4.2.2
+ipykernel==6.29.4
+
+# Quality / dev (optional but nice for viva)
+tqdm==4.66.4               # progress bars
+rich==13.7.1               # pretty terminal output

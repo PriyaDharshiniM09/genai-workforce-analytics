@@ -1,0 +1,47 @@
+# =============================================================================
+# .gitignore
+# =============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+
+# Project outputs (regenerated on every run, no point in committing)
+outputs/figures/*.png
+outputs/reports/*.csv
+outputs/pipeline.log
+data/processed/*.parquet
+data/models/*.pkl
+data/models/*.meta.yaml
+
+# But DO commit a placeholder so the folders exist
+!outputs/figures/.gitkeep
+!outputs/reports/.gitkeep
+!data/processed/.gitkeep
+!data/models/.gitkeep
+!data/raw/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/

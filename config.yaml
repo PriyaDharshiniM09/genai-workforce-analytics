@@ -1,0 +1,130 @@
+# =============================================================================
+# GenAI Workforce Transformation Analytics — Configuration
+# =============================================================================
+# All pipeline scripts read from this file. Edit paths and parameters here,
+# never hardcode them in scripts.
+# =============================================================================
+
+project:
+  name: "GenAI Workforce Transformation Analytics"
+  version: "1.0.0"
+  author: "MCA Final Year · Data Analytics"
+  random_seed: 42
+
+# -----------------------------------------------------------------------------
+# Paths (all relative to project root)
+# -----------------------------------------------------------------------------
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  data_models: "data/models"
+  outputs_figures: "outputs/figures"
+  outputs_reports: "outputs/reports"
+
+# -----------------------------------------------------------------------------
+# Data sources
+# -----------------------------------------------------------------------------
+sources:
+  layoffs:
+    name: "Layoffs.fyi"
+    url: "https://layoffs.fyi"
+    file: "layoffs_fyi.csv"
+    notes: "Tracker of tech layoffs since 2020"
+
+  stackoverflow:
+    name: "Stack Overflow Developer Survey"
+    url: "https://survey.stackoverflow.co/"
+    file: "stackoverflow_survey_{year}.csv"
+    years: [2022, 2023, 2024, 2025]
+
+  ai_index:
+    name: "Stanford AI Index Report"
+    url: "https://aiindex.stanford.edu/report/"
+    file: "ai_index_{year}.csv"
+    years: [2023, 2024, 2025, 2026]
+
+  kaggle_ds:
+    name: "Kaggle Data Science Survey"
+    url: "https://www.kaggle.com/kaggle-survey-2022"
+    file: "kaggle_ds_survey.csv"
+
+  naukri:
+    name: "Naukri JobSpeak"
+    url: "https://www.naukri.com/jobspeak"
+    file: "naukri_jobspeak.csv"
+    notes: "Monthly job posting index for India"
+
+  github:
+    name: "GitHub Innovation Graph"
+    url: "https://innovationgraph.github.com/"
+    file: "github_innovation.csv"
+
+# -----------------------------------------------------------------------------
+# PostgreSQL (optional — pipeline also works with files only)
+# -----------------------------------------------------------------------------
+database:
+  enabled: false
+  host: "localhost"
+  port: 5432
+  database: "workforce_analytics"
+  user: "postgres"
+  # password loaded from .env (DB_PASSWORD) — never commit to git
+
+# -----------------------------------------------------------------------------
+# Feature engineering
+# -----------------------------------------------------------------------------
+features:
+  skill_categories:
+    ai_ml: ["python", "tensorflow", "pytorch", "scikit-learn", "huggingface"]
+    genai: ["llm", "gpt", "claude", "prompt engineering", "rag", "vector db", "langchain", "agentic"]
+    mlops: ["mlflow", "kubeflow", "airflow", "dvc", "docker", "kubernetes"]
+    data_eng: ["spark", "kafka", "snowflake", "dbt", "airflow"]
+    cloud: ["aws", "azure", "gcp", "databricks"]
+    legacy: ["jquery", "perl", "flash", "as3", "vb6", "cobol"]
+
+  experience_buckets: [0, 2, 5, 10, 20, 50]   # years
+
+# -----------------------------------------------------------------------------
+# Model hyperparameters
+# -----------------------------------------------------------------------------
+models:
+  prophet:
+    forecast_horizon_months: 24
+    yearly_seasonality: true
+    weekly_seasonality: false
+    daily_seasonality: false
+    changepoint_prior_scale: 0.05
+
+  xgboost_salary:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    objective: "reg:squarederror"
+    eval_metric: "rmse"
+
+  random_forest_layoff:
+    n_estimators: 300
+    max_depth: 12
+    min_samples_split: 10
+    class_weight: "balanced"
+
+  sentiment:
+    model_name: "vader"     # baseline; replace with HF transformer if compute allows
+
+# -----------------------------------------------------------------------------
+# Train / test split
+# -----------------------------------------------------------------------------
+training:
+  test_size: 0.2
+  cv_folds: 5
+  stratify: true
+
+# -----------------------------------------------------------------------------
+# Logging
+# -----------------------------------------------------------------------------
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(name)s | %(levelname)s | %(message)s"
+  log_file: "outputs/pipeline.log"
